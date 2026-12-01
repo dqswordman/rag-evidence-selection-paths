@@ -2,7 +2,7 @@
 
 **Wenzhang Du** · [Open Research Reports](https://dqswordman.github.io/open-research/) · November 2026
 
-A different answer can come from choosing fewer passages, choosing different passages or reading them in a different order. On 539 multi-hop questions, allowing shorter contexts accounts for 4.79 of Mistral’s 5.91 token-F1 points of improvement. The released answers let you trace each change separately.
+Given six passages, compare two decisions on the same 539 questions. First change how the system selects exactly three passages. Then allow it to use fewer. For Mistral these changes contribute 1.11 and 4.79 token-F1 points, respectively. A separate reversal experiment follows the actual answers when passage order changes.
 
 [Manuscript PDF](paper/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/rag-evidence-selection-paths/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/rag-evidence-selection-paths/) · [Interactive explorer](https://huggingface.co/spaces/DQSWORDMAN/rag-evidence-selection-paths) · [Download v1.0.1](https://github.com/dqswordman/rag-evidence-selection-paths/releases/tag/v1.0.1)
 

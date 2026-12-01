@@ -1,6 +1,6 @@
 ---
 title: RAG evidence paths
-short_description: Follow how passage choice and order change RAG answers
+short_description: Separate passage count, search and order in RAG
 emoji: 📖
 colorFrom: green
 colorTo: gray
@@ -20,7 +20,7 @@ pinned: false
 
 **Wenzhang Du** · Open Research Reports · v1.0.1
 
-Follow Qwen’s answer to the Devilment question as two passages change order and the selector chooses again. Then compare search and context-size effects in 539 questions across three generators. The answer records and paired estimates come from the versioned release.
+Trace the three archived answers to the Devilment question. Compare the same passages in two orders before allowing a new selection. The aggregate view separates the search method from the number of passages allowed on 539 questions.
 
 [Manuscript PDF](https://dqswordman.github.io/assets/reports/rag-evidence-selection-paths/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/rag-evidence-selection-paths/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/rag-evidence-selection-paths/) · [GitHub](https://github.com/dqswordman/rag-evidence-selection-paths) · [Frozen release](https://github.com/dqswordman/rag-evidence-selection-paths/releases/tag/v1.0.1)
 

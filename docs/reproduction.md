@@ -1,5 +1,7 @@
 # Reproducing the reported results
 
+Read the fixed-three search contrast before the flexible-size contrast. Each question contributes the mean over its two pools. The separate reversal panel uses 30 matched questions and holds passage membership fixed for its first comparison.
+
 **From Evidence Scores to RAG Answers: Budget, Search, and Presentation** · Wenzhang Du · v1.0.1
 
 To reproduce the budget and search comparison, begin with the 539 question-level pairs and their saved answers. To inspect the effect of order, use the separate 30-question panel. The commands below produce the summary tables on CPU.
@@ -29,3 +31,7 @@ Selections use the reference answer’s likelihood. The order comparison tests o
 The original selection implementation in [methods/eug_core.py](../methods/eug_core.py) includes subset enumeration, centering, teacher-forced utility, exact and greedy selection, marginals and oracle regret. The [pinned model loader and batch scorer](../methods/eug_inference.py) and [generation routine](../methods/eug_generation.py) are available for use with separately obtained local model snapshots. The CPU check independently selects the canonical and reversed masks from all 64 saved utilities for the worked question.
 
 Run `python -B check_methods.py`. [Method guide](methods.md)
+
+## Redraw the paired comparison
+
+Run `python scripts/render_paired_comparison.py` from the repository root with Matplotlib installed. The script reads the saved result tables and produces the editable SVG and the PNG used in the current web report.

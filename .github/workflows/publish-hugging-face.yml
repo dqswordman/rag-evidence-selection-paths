@@ -29,8 +29,11 @@ jobs:
       - name: Check that the scientific release is public
         id: release
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if curl --silent --fail https://api.github.com/repos/dqswordman/rag-evidence-selection-paths/releases/tags/v1.0.1 > "$RUNNER_TEMP/release.json"; then
+          release_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.0.1" and .draft == false) | .id')
+          if [[ -n "$release_id" ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -44,4 +47,7 @@ jobs:
         if: steps.release.outputs.ready == 'true'
         env:
           HF_OIDC_RESOURCE: spaces/DQSWORDMAN/rag-evidence-selection-paths
-        run: python scripts/publish_space.py "$RUNNER_TEMP/rag-evidence-selection-paths-space" --publish
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.1 --repo "$GITHUB_REPOSITORY" --pattern "rag-evidence-selection-paths-v1.0.1.zip" --dir "$RUNNER_TEMP"
+          python scripts/publish_space.py "$RUNNER_TEMP/rag-evidence-selection-paths-space" --zip "$RUNNER_TEMP/rag-evidence-selection-paths-v1.0.1.zip" --publish

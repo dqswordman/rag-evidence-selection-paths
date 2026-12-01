@@ -1,21 +1,21 @@
 {
   "article": {
-    "version": "1.0.2",
+    "version": "1.0.3",
     "published": "2026-11-21",
-    "updated": "2026-11-22",
+    "updated": "2026-12-01",
     "updateNote": {
-      "en": "This edition distinguishes choosing passages from ordering them and gives the question count for each comparison.",
-      "zh": "本版分别说明段落选择与呈现顺序的作用，并标明各项比较的问题数。"
+      "en": "This edition names the comparison and its unit at the point where each result is interpreted. Figure captions identify how the paired observations were formed.",
+      "zh": "本版在解读结果处说明比较对象和计量单位，图注交代哪些观测构成配对。"
     }
   },
   "locales": {
     "en": {
-      "title": "Which change in the evidence changed the answer?",
-      "summary": "How much of a gain comes from finding a better trio of passages, and how much from letting the model use fewer? Across 539 multi-hop questions, the option to use fewer passages accounts for 4.79 of Mistral’s 5.91 token-F1 points of improvement. In a separate 30-question comparison, changing the order of the same passages can reverse the apparent gain from choosing a new set."
+      "title": "Separating passage count, combination search and passage order",
+      "summary": "With six candidate passages per question, exhaustive search at exactly three passages and permission to use fewer passages are separate interventions. On 539 questions, Mistral gained 1.11 token-F1 points from changing search at fixed size and 4.79 from allowing shorter contexts. A second panel reverses the same passages before the selector can choose again."
     },
     "zh": {
-      "title": "是哪一步证据选择改变了回答？",
-      "summary": "给模型更好的三段证据，和允许它少用几段，哪一步更有用？在 539 道多跳问题上，Mistral 的答案词元 F1 提高了 5.91 分，其中 4.79 分来自放宽段数限制。另取 30 道问题做交叉比较，同一组新证据换个排列顺序，得分变化的方向就可能翻转。"
+      "title": "分别测量段落数量、组合搜索与呈现顺序",
+      "summary": "每题给出六个候选段落时，穷举三段组合和允许少于三段是两项不同的改动。在 539 道题上，Mistral 在固定三段时更换搜索方法提高了 1.11 个词元 F1 分，放宽段落数量又提高了 4.79 分。另一组比较先把同一组段落倒序，再允许选择器重新选段。"
     }
   },
   "keywords": [
@@ -54,8 +54,8 @@
     {
       "id": "worked-example",
       "title": {
-        "en": "One question, the same two passages, a different band",
-        "zh": "同一道题、同两段证据，模型却答出了另一支乐队"
+        "en": "Three archived answers to the Devilment question",
+        "zh": "Devilment 问题的三条归档回答"
       },
       "paragraphs": {
         "en": [
@@ -86,8 +86,8 @@
     {
       "id": "design",
       "title": {
-        "en": "Separate the search for three passages from the option to use fewer",
-        "zh": "先比较怎样选三段，再比较能否少选"
+        "en": "Two comparisons on the same six candidates",
+        "zh": "同样六个候选段落上的两项比较"
       },
       "paragraphs": {
         "en": [
@@ -104,18 +104,34 @@
     {
       "id": "results",
       "title": {
-        "en": "Most of Mistral’s gain comes from the option to use fewer passages",
-        "zh": "Mistral 的提升主要来自可以少选几段"
+        "en": "Fixed-size search and a flexible passage budget",
+        "zh": "固定段数搜索与可变段落预算"
       },
       "paragraphs": {
         "en": [
-          "Mistral gains 1.11 token-F1 points when exhaustive search replaces greedy selection at exactly three passages. Allowing shorter selections adds 4.79 points (paired 95% interval 3.12 to 6.53). The total gain is 5.91 points before the components are rounded. For Qwen and Gemma, the intervals for allowing fewer passages span both gains and losses."
+          "Keep the passage count at three to compare greedy with exhaustive search. Then let exhaustive search choose a shorter set from the same six candidates. For Mistral the second change contributes 4.79 points (paired 95% interval 3.12 to 6.53), compared with 1.11 for the first. The total computed before rounding is 5.91. The shorter-context intervals for Qwen and Gemma include zero."
         ],
         "zh": [
-          "固定选三段时，用穷举替代贪心，Mistral 提高 1.11 个词元 F1 分。允许少选后再提高 4.79 分，配对 95% 区间为 3.12 至 6.53 分。总增益为 5.91 分，各项数值分别四舍五入到小数点后两位。对 Qwen 和 Gemma，放宽段数的区间同时覆盖上升和下降。"
+          "先把段落数固定为三，比较贪心选择与穷举搜索，再让穷举搜索从同样六段里选更短的组合。对 Mistral，第二步贡献 4.79 分（配对 95% 区间 3.12 至 6.53），第一步贡献 1.11 分。用未舍入数值计算的总增益为 5.91 分。对 Qwen 和 Gemma，放宽段数的区间均跨零。"
         ]
       },
       "blocks": [
+        {
+          "type": "figure",
+          "file": "assets/reports/rag-evidence-selection-paths/paired-comparison.png",
+          "width": 1428,
+          "height": 861,
+          "alt": {
+            "en": "Six paired token-F1 effects divide selection changes into passage budget and fixed-size search.",
+            "zh": "六个词元 F1 配对差值分别显示放宽段数与固定段数搜索的效果。"
+          },
+          "caption": {
+            "en": "Each row pairs generated answers on the same 539 questions. Budget release allows fewer than three passages. Same-size search replaces greedy with exhaustive selection at exactly three. Horizontal lines show the recorded pointwise 95% intervals.",
+            "zh": "每行在同样 539 道题上配对比较生成答案。放宽预算允许选择少于三段，固定段数搜索则保持恰好三段，把贪心换成穷举。横线为归档的逐项 95% 区间。"
+          },
+          "afterParagraph": 1,
+          "source": "https://github.com/dqswordman/rag-evidence-selection-paths/blob/v1.0.1/reference/budget_search_539.csv"
+        },
         {
           "type": "table",
           "caption": {
@@ -167,8 +183,8 @@
     {
       "id": "order",
       "title": {
-        "en": "A new set of passages can help in one order and hurt in the other",
-        "zh": "同一组新段落带来的收益取决于排列顺序"
+        "en": "Reversal before reselection",
+        "zh": "先倒序，再重新选择"
       },
       "paragraphs": {
         "en": [
@@ -185,8 +201,8 @@
     {
       "id": "reproduction",
       "title": {
-        "en": "Trace an answer back to its selected passages",
-        "zh": "从归档回答追查当时选中的段落"
+        "en": "Trace each answer to its passages",
+        "zh": "沿每条答案找回对应段落"
       },
       "paragraphs": {
         "en": [
