@@ -30,8 +30,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 3579,
-      "sha256": "66ce21c6488c972dfb2430b1161453f1e330be55269fa963958dcae360825a9f"
+      "size_bytes": 3695,
+      "sha256": "7ba0c524bdae24cdfdb19a83a4322a79d919dbb293d33c2d981a90018c42a75a"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -150,8 +150,8 @@
     },
     {
       "path": "docs/companion.json",
-      "size_bytes": 14178,
-      "sha256": "b2c505c587532724d1186f302b1393efc3f87495a95f18fc13cecafb4063ae5f"
+      "size_bytes": 15755,
+      "sha256": "231bbd0cf25d6b0e5ecbbe9a268e4d0ca39449d2e8a6c8fdf100080d42edb699"
     },
     {
       "path": "docs/methods.md",
@@ -160,18 +160,28 @@
     },
     {
       "path": "docs/report.en.md",
-      "size_bytes": 5730,
-      "sha256": "eb5f0d22d04084fe84e167107fba8e360bdfa1c6294ff2e57b0c954dce307a1a"
+      "size_bytes": 6282,
+      "sha256": "7633dd1660157c1cb45a57691725eed109b9e5c5348144f35718106428489f5a"
+    },
+    {
+      "path": "docs/report.en.pdf",
+      "size_bytes": 328625,
+      "sha256": "d9b86520d5410db6dd606bcfd9e0fd8ab32eb1b062a651d7199a6ad73766985d"
     },
     {
       "path": "docs/report.zh.md",
-      "size_bytes": 4999,
-      "sha256": "64ec29ba3151b5ee5aa8fb2674c8e9108b1c53c870f2d9eab99093d98a159f6e"
+      "size_bytes": 5734,
+      "sha256": "d0ce704abd24eac83338d8ba14ead8cc134eafbc986fa9fdab6f1e48f7c931bb"
+    },
+    {
+      "path": "docs/report.zh.pdf",
+      "size_bytes": 482484,
+      "sha256": "68d728d5e5710a65c67f95b6d03b52db1e2e3f18a6d33da82f1b4eab5fe43c83"
     },
     {
       "path": "docs/reproduction.md",
-      "size_bytes": 3513,
-      "sha256": "2eb4284fcc61d214fec2dd9668cec6063bef9574a45ac23e1446ebf281de5a13"
+      "size_bytes": 3512,
+      "sha256": "09d629493ed6fe51f0403e66fcbb669b1c43d51195439db0ae8978966e50cd95"
     },
     {
       "path": "figures/A1_budget_and_search.png",
@@ -345,8 +355,8 @@
     },
     {
       "path": "space/README.md",
-      "size_bytes": 1812,
-      "sha256": "71531df88c40e10245a55b7dbcf09183c8145295ac23f6cc21e47df329be005d"
+      "size_bytes": 2052,
+      "sha256": "03aecea90feb28cf560f205758d8ba125ff93ee8c24fe4ca3b1a9bd0d94e5766"
     },
     {
       "path": "space/app.js",
@@ -360,8 +370,8 @@
     },
     {
       "path": "space/index.html",
-      "size_bytes": 5985,
-      "sha256": "2258f762721008456852996da0196967c990f356509e92060fd79f1e9ea232e7"
+      "size_bytes": 6023,
+      "sha256": "b73420d73cb7d84bc543ec5c1322daabddb5d5b83fcd6ab4a77b6e13215235a5"
     },
     {
       "path": "space/style.css",

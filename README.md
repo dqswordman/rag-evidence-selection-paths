@@ -2,7 +2,9 @@
 
 **Wenzhang Du** · [Open Research Reports](https://dqswordman.github.io/open-research/) · November 2026
 
-Given six passages, compare two decisions on the same 539 questions. First change how the system selects exactly three passages. Then allow it to use fewer. For Mistral these changes contribute 1.11 and 4.79 token-F1 points, respectively. A separate reversal experiment follows the actual answers when passage order changes.
+Giving a selector six passages leaves three decisions open. The selector sets their number, membership and order. On the same 539 questions, Mistral gains 1.11 token-F1 points from exhaustive search at size three and 4.79 from allowing shorter contexts. Reversing fixed passages on a separate panel exposes answer changes hidden by later reselection.
+
+[English report PDF](docs/report.en.pdf) · [中文技术报告 PDF](docs/report.zh.pdf)
 
 [Manuscript PDF](paper/manuscript.pdf) · [Technical report](https://dqswordman.github.io/technical-reports/rag-evidence-selection-paths/) · [中文技术报告](https://dqswordman.github.io/zh/technical-reports/rag-evidence-selection-paths/) · [Interactive explorer](https://huggingface.co/spaces/DQSWORDMAN/rag-evidence-selection-paths) · [Download v1.0.1](https://github.com/dqswordman/rag-evidence-selection-paths/releases/tag/v1.0.1)
 

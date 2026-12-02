@@ -1,6 +1,6 @@
 # Reproducing the reported results
 
-Read the fixed-three search contrast before the flexible-size contrast. Each question contributes the mean over its two pools. The separate reversal panel uses 30 matched questions and holds passage membership fixed for its first comparison.
+Start with the 539 questions in the fixed-budget comparison. For each reader, subtract top-3 from exhaustive size-three search and then size-three from variable-size selection. The passage-reversal panel uses a separate set of 30 questions.
 
 **From Evidence Scores to RAG Answers: Budget, Search, and Presentation** · Wenzhang Du · v1.0.1
 
